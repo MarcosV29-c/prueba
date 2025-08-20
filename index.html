@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocinando con [Tu Nombre]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="bg-stone-100 text-stone-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-orange-600">Cocinando con Cris</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#inicio" class="text-stone-600 hover:text-orange-600 font-medium">Inicio</a>
+                <a href="#recetas" class="text-stone-600 hover:text-orange-600 font-medium">Recetas</a>
+                <a href="#culturas" class="text-stone-600 hover:text-orange-600 font-medium">Culturas</a>
+                <a href="#foros" class="text-stone-600 hover:text-orange-600 font-medium">Foros</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-stone-600 hover:text-orange-600 focus:outline-none">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md">
+            <a href="#inicio" class="block py-2 px-6 text-stone-600 hover:bg-orange-100">Inicio</a>
+            <a href="#recetas" class="block py-2 px-6 text-stone-600 hover:bg-orange-100">Recetas</a>
+            <a href="#culturas" class="block py-2 px-6 text-stone-600 hover:bg-orange-100">Culturas</a>
+            <a href="#foros" class="block py-2 px-6 text-stone-600 hover:bg-orange-100">Foros</a>
+        </div>
+    </header>
+
+    <div class="flex flex-col md:flex-row container mx-auto p-6 gap-6">
+        
+        <aside class="w-full md:w-1/4 p-4 bg-white rounded-lg shadow-sm border border-stone-200 sticky top-24 h-fit">
+            <h2 class="text-xl font-bold mb-4 text-orange-600">Explora por País 🌍</h2>
+            <ul id="country-menu" class="space-y-2">
+                </ul>
+        </aside>
+
+        <main class="w-full md:w-3/4">
+
+            <section id="inicio" class="mb-10">
+                <h1 class="text-3xl font-bold text-stone-800 mb-6">Platos más Populares del Año 🌟</h1>
+                <div id="popular-recipes-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    </div>
+            </section>
+
+            <section id="recetas" class="mb-10 hidden">
+                <h2 class="text-3xl font-bold text-stone-800 mb-6">Todas las Recetas 🍽️</h2>
+                <div class="mb-6 flex flex-col sm:flex-row gap-4">
+                    <input type="text" id="recipe-search" placeholder="Buscar por ingrediente..." class="flex-grow p-2 border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    <select id="difficulty-filter" class="p-2 border border-stone-300 rounded-md">
+                        <option value="">Dificultad</option>
+                        <option value="Fácil">Fácil</option>
+                        <option value="Media">Media</option>
+                        <option value="Difícil">Difícil</option>
+                    </select>
+                </div>
+                <div id="all-recipes-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    </div>
+            </section>
+
+            <section id="culturas" class="mb-10 hidden">
+                <h2 class="text-3xl font-bold text-stone-800 mb-6">Historia Culinaria 📜</h2>
+                <div id="cultures-blog-container" class="space-y-8">
+                    </div>
+            </section>
+
+            <section id="foros" class="mb-10 hidden">
+                <h2 class="text-3xl font-bold text-stone-800 mb-6">Foros de Discusión 💬</h2>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <p class="text-stone-600">Este es un espacio para la comunidad. Se requiere login para participar.</p>
+                    </div>
+            </section>
+
+            <section id="recipe-page" class="mb-10 hidden">
+                <nav class="text-sm text-stone-500 mb-4" aria-label="Breadcrumb">
+                    <ol class="list-none p-0 inline-flex">
+                        <li class="flex items-center"><a href="#" id="breadcrumb-home" class="text-orange-600 hover:text-orange-800">Inicio</a><span class="text-stone-400 mx-2">/</span></li>
+                        <li class="flex items-center"><a href="#" id="breadcrumb-country" class="text-orange-600 hover:text-orange-800"></a><span class="text-stone-400 mx-2">/</span></li>
+                        <li class="flex items-center"><span id="breadcrumb-recipe" class="text-stone-800"></span></li>
+                    </ol>
+                </nav>
+                <div id="recipe-details" class="bg-white p-8 rounded-lg shadow-sm">
+                    </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="bg-stone-800 text-stone-300 py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Cocinando con [Tu Nombre]. Todos los derechos reservados.</p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <a href="https://instagram.com" target="_blank" class="hover:text-orange-500">
+                    <img src="https://www.svgrepo.com/show/303144/instagram-2016-logo.svg" alt="Instagram" class="h-6 w-6 inline-block filter invert">
+                </a>
+                <a href="https://youtube.com" target="_blank" class="hover:text-orange-500">
+                    <img src="https://www.svgrepo.com/show/220268/youtube.svg" alt="YouTube" class="h-6 w-6 inline-block filter invert">
+                </a>
+                <a href="https://facebook.com" target="_blank" class="hover:text-orange-500">
+                    <img src="https://www.svgrepo.com/show/157778/facebook.svg" alt="Facebook" class="h-6 w-6 inline-block filter invert">
+                </a>
+                <a href="https://tiktok.com" target="_blank" class="hover:text-orange-500">
+                    <img src="https://www.svgrepo.com/show/376228/tiktok-round.svg" alt="TikTok" class="h-6 w-6 inline-block filter invert">
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
